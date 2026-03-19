@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aslan, Cadı ve Dolap – Okuduğunu Anlama Sınavı</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-navy: #0d1b2a;
+    --midnight: #1b2d45;
+    --ice-blue: #b8d4e8;
+    --snow: #e8f4fd;
+    --gold: #c9a84c;
+    --gold-light: #e8c96a;
+    --crimson: #8b1a1a;
+    --forest: #1a3a2a;
+    --white: #f5f0e8;
+    --correct: #1a5c2e;
+    --wrong: #7a1515;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--deep-navy);
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(184,212,232,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.05) 0%, transparent 50%);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--white);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  /* Snowflakes */
+  .snow-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .snowflake {
+    position: absolute; top: -10px; color: rgba(184,212,232,0.5);
+    font-size: 1rem; animation: fall linear infinite;
+    user-select: none;
+  }
+  @keyframes fall {
+    to { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+  }
+
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .exam-header {
+    text-align: center;
+    padding: 2.5rem 2rem 2rem;
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 4px;
+    background: linear-gradient(160deg, rgba(27,45,69,0.95) 0%, rgba(13,27,42,0.98) 100%);
+    margin-bottom: 2.5rem;
+    box-shadow: 0 0 60px rgba(201,168,76,0.08);
+    position: relative;
+    overflow: hidden;
+  }
+  .exam-header::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .exam-header::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .lamp-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    margin-bottom: 0.4rem;
+  }
+  .subtitle {
+    font-size: 1rem;
+    color: var(--ice-blue);
+    opacity: 0.85;
+    margin-bottom: 1.2rem;
+  }
+  .exam-meta {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    font-size: 0.9rem; color: rgba(232,244,253,0.7);
+  }
+  .exam-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+  /* Score Banner */
+  #score-banner {
+    display: none;
+    background: linear-gradient(135deg, var(--midnight), var(--forest));
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-family: 'Cinzel', serif;
+  }
+  #score-banner h2 { font-size: 1.6rem; color: var(--gold); margin-bottom: 0.5rem; }
+  #score-banner p { font-size: 1rem; color: var(--ice-blue); }
+  #score-banner .score-num { font-size: 3rem; font-weight: 700; color: var(--gold-light); }
+
+  /* Section headers */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+  }
+  .section-badge {
+    background: var(--gold);
+    color: var(--deep-navy);
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .section-info {
+    font-size: 0.85rem;
+    color: rgba(184,212,232,0.6);
+    margin-left: auto;
+  }
+
+  /* Question cards */
+  .question-card {
+    background: rgba(27,45,69,0.7);
+    border: 1px solid rgba(184,212,232,0.1);
+    border-radius: 3px;
+    padding: 1.4rem 1.5rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .question-card:hover { border-color: rgba(201,168,76,0.2); }
+  .question-card.answered-correct { border-color: rgba(26,92,46,0.6); background: rgba(26,92,46,0.15); }
+  .question-card.answered-wrong   { border-color: rgba(122,21,21,0.6); background: rgba(122,21,21,0.15); }
+
+  .q-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+  }
+  .q-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  /* Multiple choice */
+  .options { display: flex; flex-direction: column; gap: 0.5rem; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    cursor: pointer;
+    padding: 0.6rem 0.8rem;
+    border-radius: 3px;
+    border: 1px solid rgba(184,212,232,0.08);
+    transition: background 0.15s, border-color 0.15s;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+  .option-label:hover { background: rgba(201,168,76,0.07); border-color: rgba(201,168,76,0.2); }
+  .option-label input[type="radio"] { display: none; }
+  .option-dot {
+    width: 18px; height: 18px; min-width: 18px;
+    border: 1.5px solid rgba(184,212,232,0.3);
+    border-radius: 50%;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .option-label input:checked ~ .option-dot {
+    background: var(--gold); border-color: var(--gold);
+  }
+  .option-label input:checked ~ .option-dot::after {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--deep-navy);
+    border-radius: 50%;
+  }
+  .option-letter { color: var(--gold); font-weight: 600; min-width: 1rem; }
+
+  /* Fill in the blank */
+  .blank-input {
+    background: rgba(13,27,42,0.8);
+    border: 1px solid rgba(184,212,232,0.2);
+    border-radius: 3px;
+    padding: 0.5rem 0.8rem;
+    color: var(--white);
+    font-family: 'Crimson Pro', serif;
+    font-size: 1rem;
+    width: 100%;
+    max-width: 320px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .blank-input:focus { border-color: var(--gold); }
+
+  /* True/False */
+  .tf-options { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+  .tf-label {
+    cursor: pointer;
+    padding: 0.55rem 1.4rem;
+    border-radius: 3px;
+    border: 1px solid rgba(184,212,232,0.15);
+    font-size: 0.97rem;
+    transition: all 0.15s;
+  }
+  .tf-label:hover { background: rgba(201,168,76,0.07); border-color: rgba(201,168,76,0.25); }
+  .tf-label input { display: none; }
+  .tf-label.selected-true  { background: rgba(26,92,46,0.3); border-color: #4caf50; color: #a5d6a7; }
+  .tf-label.selected-false { background: rgba(122,21,21,0.3); border-color: #ef5350; color: #ef9a9a; }
+
+  /* Feedback */
+  .feedback {
+    font-size: 0.88rem;
+    margin-top: 0.6rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 2px;
+    display: none;
+  }
+  .feedback.correct { background: rgba(26,92,46,0.3); color: #a5d6a7; border-left: 3px solid #4caf50; }
+  .feedback.wrong   { background: rgba(122,21,21,0.3); color: #ef9a9a; border-left: 3px solid #ef5350; }
+
+  /* Submit */
+  .submit-area {
+    text-align: center;
+    margin: 3rem 0 1rem;
+  }
+  .btn-submit {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    padding: 0.9rem 3rem;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--deep-navy);
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(201,168,76,0.45); }
+  .btn-submit:active { transform: translateY(0); }
+
+  .btn-reset {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    padding: 0.6rem 1.5rem;
+    background: transparent;
+    color: var(--ice-blue);
+    border: 1px solid rgba(184,212,232,0.25);
+    border-radius: 3px;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.15s;
+  }
+  .btn-reset:hover { border-color: var(--gold); color: var(--gold); }
+
+  .cevap-anahtari-note {
+    text-align: center;
+    margin-top: 0.8rem;
+    font-size: 0.83rem;
+    color: rgba(184,212,232,0.45);
+    font-style: italic;
+  }
+
+  /* Progress bar */
+  .progress-wrap { margin-bottom: 2rem; }
+  .progress-label { font-size: 0.82rem; color: rgba(184,212,232,0.5); margin-bottom: 0.3rem; }
+  .progress-bar {
+    height: 4px;
+    background: rgba(184,212,232,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  @media (max-width: 600px) {
+    .exam-meta { gap: 0.8rem; font-size: 0.8rem; }
+    .question-card { padding: 1.1rem 1rem; }
+    .q-text { font-size: 0.97rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Falling snow -->
+<div class="snow-container" id="snow"></div>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="exam-header">
+    <span class="lamp-icon">🪔</span>
+    <h1>Aslan, Cadı ve Dolap</h1>
+    <p class="subtitle">C.S. Lewis – Narnia Günlükleri &middot; Okuduğunu Anlama Sınavı</p>
+    <div class="exam-meta">
+      <span>📚 6. Sınıf</span>
+      <span>❓ 50 Soru</span>
+      <span>⏱ 45–60 dakika</span>
+      <span>📝 100 puan</span>
+    </div>
+  </div>
+
+  <!-- Score banner (hidden until submit) -->
+  <div id="score-banner">
+    <h2>Sınav Tamamlandı!</h2>
+    <div class="score-num" id="score-num">—</div>
+    <p id="score-msg"></p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-label">İlerleme: <span id="prog-count">0</span> / 50</div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+
+  <!-- ======= BÖLÜM 1: ÇOKTAN SEÇMELİ ======= -->
+  <div class="section-header">
+    <span class="section-badge">BÖLÜM 1</span>
+    <span class="section-title">Çoktan Seçmeli</span>
+    <span class="section-info">30 soru &middot; 2 puan</span>
+  </div>
+
+  <form id="exam-form">
+
+  <!-- Q1 -->
+  <div class="question-card" id="qc1">
+    <div class="q-label">SORU 1</div>
+    <div class="q-text">Dört çocuk kimin evine gönderilmiştir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q1" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Amcaları</label>
+      <label class="option-label"><input type="radio" name="q1" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Yaşlı bir profesör</label>
+      <label class="option-label"><input type="radio" name="q1" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Teyzelerinin arkadaşı</label>
+      <label class="option-label"><input type="radio" name="q1" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Bir çiftçi</label>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card" id="qc2">
+    <div class="q-label">SORU 2</div>
+    <div class="q-text">Narnia'ya ilk giren çocuk kimdir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q2" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Susan</label>
+      <label class="option-label"><input type="radio" name="q2" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Edmund</label>
+      <label class="option-label"><input type="radio" name="q2" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Peter</label>
+      <label class="option-label"><input type="radio" name="q2" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Lucy</label>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card" id="qc3">
+    <div class="q-label">SORU 3</div>
+    <div class="q-text">Lucy'nin Narnia'da karşılaştığı ilk yaratık nedir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q3" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Aslan</label>
+      <label class="option-label"><input type="radio" name="q3" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Beyaz Cadı</label>
+      <label class="option-label"><input type="radio" name="q3" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Bay Tumnus adlı Faun</label>
+      <label class="option-label"><input type="radio" name="q3" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Bir kunduz</label>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card" id="qc4">
+    <div class="q-label">SORU 4</div>
+    <div class="q-text">Bay Tumnus'un Lucy'yi Narnia'ya çekmesinin asıl amacı neydi?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q4" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Ona ev vermek</label>
+      <label class="option-label"><input type="radio" name="q4" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Onu Beyaz Cadı'ya teslim etmek</label>
+      <label class="option-label"><input type="radio" name="q4" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Aslan'a götürmek</label>
+      <label class="option-label"><input type="radio" name="q4" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Narnia'yı tanıtmak</label>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card" id="qc5">
+    <div class="q-label">SORU 5</div>
+    <div class="q-text">Beyaz Cadı'nın Narnia'ya yaptığı büyü nedir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q5" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Sürekli yaz ve asla bahar gelmez</label>
+      <label class="option-label"><input type="radio" name="q5" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Sürekli kış, ama asla Noel gelmiyor</label>
+      <label class="option-label"><input type="radio" name="q5" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Her gün yağmur yağar</label>
+      <label class="option-label"><input type="radio" name="q5" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Güneş hiç doğmaz</label>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card" id="qc6">
+    <div class="q-label">SORU 6</div>
+    <div class="q-text">Edmund, Beyaz Cadı'nın kızağında ondan ne yemesini ister?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q6" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Çikolata</label>
+      <label class="option-label"><input type="radio" name="q6" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Türk lokumu</label>
+      <label class="option-label"><input type="radio" name="q6" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Elma</label>
+      <label class="option-label"><input type="radio" name="q6" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Kek</label>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card" id="qc7">
+    <div class="q-label">SORU 7</div>
+    <div class="q-text">Kunduzlarla buluşmalarına yol açan küçük güveni neyin varlığı kanıtlar?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q7" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Aslan'ın yelesi</label>
+      <label class="option-label"><input type="radio" name="q7" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Lucy'nin mendili</label>
+      <label class="option-label"><input type="radio" name="q7" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Bay Tumnus'un fotoğrafı</label>
+      <label class="option-label"><input type="radio" name="q7" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Narnia haritası</label>
+    </div>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card" id="qc8">
+    <div class="q-label">SORU 8</div>
+    <div class="q-text">Aslan nedir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q8" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Narnia'nın efsanevi savaşçısı</label>
+      <label class="option-label"><input type="radio" name="q8" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Denizlerin Ötesindeki Büyük İmparator'un Oğlu ve Ormanların Kralı</label>
+      <label class="option-label"><input type="radio" name="q8" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Eski bir kral hayaleti</label>
+      <label class="option-label"><input type="radio" name="q8" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Beyaz Cadı'nın kardeşi</label>
+    </div>
+    <div class="feedback" id="fb8"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card" id="qc9">
+    <div class="q-label">SORU 9</div>
+    <div class="q-text">Edmund diğer çocukların önünde Lucy hakkında ne yaptı?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q9" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Narnia'yı gördüğünü söyleyerek Lucy'yi doğruladı</label>
+      <label class="option-label"><input type="radio" name="q9" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Dolabı gerçek olduğunu kanıtladı</label>
+      <label class="option-label"><input type="radio" name="q9" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Yalnızca oyun oynadıklarını söyleyerek Lucy'yi yalanladı</label>
+      <label class="option-label"><input type="radio" name="q9" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Susan'a gerçeği fısıldadı</label>
+    </div>
+    <div class="feedback" id="fb9"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card" id="qc10">
+    <div class="q-label">SORU 10</div>
+    <div class="q-text">Profesör çocuklara Lucy'nin anlattıklarına dair ne söyler?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q10" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Lucy kesinlikle yalan söylüyor</label>
+      <label class="option-label"><input type="radio" name="q10" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Üç ihtimal var; yalan, delilik ya da gerçek – ve en akıllıca seçenek gerçeği kabul etmektir</label>
+      <label class="option-label"><input type="radio" name="q10" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Lucy'yi doktora götürmeleri gerekir</label>
+      <label class="option-label"><input type="radio" name="q10" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Dolabı kilitlemeleri gerekir</label>
+    </div>
+    <div class="feedback" id="fb10"></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="question-card" id="qc11">
+    <div class="q-label">SORU 11</div>
+    <div class="q-text">Dört çocuk hep birlikte Narnia'ya nasıl girer?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q11" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Birlikte dolabı araştırmak isterken</label>
+      <label class="option-label"><input type="radio" name="q11" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Bayan Macready'nin ziyaretçilerinden kaçarak dolaba saklanırken</label>
+      <label class="option-label"><input type="radio" name="q11" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Profesör onlara söylediği için</label>
+      <label class="option-label"><input type="radio" name="q11" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Saklambaç oynarken kazayla</label>
+    </div>
+    <div class="feedback" id="fb11"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="question-card" id="qc12">
+    <div class="q-label">SORU 12</div>
+    <div class="q-text">Noel Baba Susan'a ne hediye eder?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q12" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Kılıç ve kalkan</label>
+      <label class="option-label"><input type="radio" name="q12" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> İksir şişesi</label>
+      <label class="option-label"><input type="radio" name="q12" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Yay, ok dolu sadak ve fildişi boru</label>
+      <label class="option-label"><input type="radio" name="q12" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Altın taç</label>
+    </div>
+    <div class="feedback" id="fb12"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="question-card" id="qc13">
+    <div class="q-label">SORU 13</div>
+    <div class="q-text">Lucy'nin Noel hediyesi nedir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q13" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Yay ve ok</label>
+      <label class="option-label"><input type="radio" name="q13" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Kılıç ve kalkan</label>
+      <label class="option-label"><input type="radio" name="q13" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Güneşin dağlarında büyüyen ateş çiçeklerinden yapılmış iksir ve kama</label>
+      <label class="option-label"><input type="radio" name="q13" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Sihirli hırka</label>
+    </div>
+    <div class="feedback" id="fb13"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="question-card" id="qc14">
+    <div class="q-label">SORU 14</div>
+    <div class="q-text">Edmund, Beyaz Cadı'nın yanına giderken kunduzların evini terk ettiğinde diğerleri ne yapıyordu?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q14" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Uyuyorlardı</label>
+      <label class="option-label"><input type="radio" name="q14" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Bay Kunduz Aslan hakkında konuşuyordu</label>
+      <label class="option-label"><input type="radio" name="q14" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Yemek pişiriyorlardı</label>
+      <label class="option-label"><input type="radio" name="q14" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Haritaya bakıyorlardı</label>
+    </div>
+    <div class="feedback" id="fb14"></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="question-card" id="qc15">
+    <div class="q-label">SORU 15</div>
+    <div class="q-text">Cadı'nın büyüsünün zayıfladığının ilk belirtisi nedir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q15" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Cadı'nın asası kaybolur</label>
+      <label class="option-label"><input type="radio" name="q15" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Karların erimesi ve Noel Baba'nın gelmesi</label>
+      <label class="option-label"><input type="radio" name="q15" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Kızağı bozulur</label>
+      <label class="option-label"><input type="radio" name="q15" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Maugrim ölür</label>
+    </div>
+    <div class="feedback" id="fb15"></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="question-card" id="qc16">
+    <div class="q-label">SORU 16</div>
+    <div class="q-text">Aslan, Cadı'nın Edmund üzerindeki hakkından nasıl vazgeçirmesini sağlar?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q16" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Ona altın öder</label>
+      <label class="option-label"><input type="radio" name="q16" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Onu mağlup eder</label>
+      <label class="option-label"><input type="radio" name="q16" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Cadı'ya gizli bir teklifte bulunur; asıl haber sonradan Aslan'ın kendini feda etmesiyle anlaşılır</label>
+      <label class="option-label"><input type="radio" name="q16" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Peter onu zorla ikna eder</label>
+    </div>
+    <div class="feedback" id="fb16"></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="question-card" id="qc17">
+    <div class="q-label">SORU 17</div>
+    <div class="q-text">Susan ve Lucy, Aslan'ın Taş Masa'da öldürülmesini nasıl öğrenir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q17" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Peter onlara anlatır</label>
+      <label class="option-label"><input type="radio" name="q17" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Gece Aslan'ı takip ederek bizzat görürler</label>
+      <label class="option-label"><input type="radio" name="q17" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Bir kuştan öğrenirler</label>
+      <label class="option-label"><input type="radio" name="q17" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Bay Kunduz söyler</label>
+    </div>
+    <div class="feedback" id="fb17"></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="question-card" id="qc18">
+    <div class="q-label">SORU 18</div>
+    <div class="q-text">Aslan'ın tekrar dirilerek Taş Masa'yı kırmış olmasının sebebi nedir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q18" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Aslan çok güçlü olduğu için ölüm onu yenemez</span></label>
+      <label class="option-label"><input type="radio" name="q18" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Zamanın başlangıcı öncesinden daha derin bir büyü: suçsuz biri ihanetçinin yerine kurban olursa ölüm tersine işler</label>
+      <label class="option-label"><input type="radio" name="q18" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Lucy'nin iksiri onu kurtarır</label>
+      <label class="option-label"><input type="radio" name="q18" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Taş Masa zaten eskiydi</label>
+    </div>
+    <div class="feedback" id="fb18"></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="question-card" id="qc19">
+    <div class="q-label">SORU 19</div>
+    <div class="q-text">Aslan, Cadı'nın kalesinde taş heykelleri nasıl canlandırır?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q19" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Asasıyla vurarak</label>
+      <label class="option-label"><input type="radio" name="q19" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Nefesini üfleyerek (soluyarak)</label>
+      <label class="option-label"><input type="radio" name="q19" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Kükreyerek</label>
+      <label class="option-label"><input type="radio" name="q19" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Onları pençesiyle dokunarak</label>
+    </div>
+    <div class="feedback" id="fb19"></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="question-card" id="qc20">
+    <div class="q-label">SORU 20</div>
+    <div class="q-text">Peter'in son savaşta kahramanlığı nasıl ortaya çıkar?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q20" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Beyaz Cadı'yı tek başına öldürür</label>
+      <label class="option-label"><input type="radio" name="q20" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Susan'ı ağaçta saldıran kurdu öldürür</label>
+      <label class="option-label"><input type="radio" name="q20" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Bir sihirli silah kullanır</label>
+      <label class="option-label"><input type="radio" name="q20" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Maugrim'i yakalar</label>
+    </div>
+    <div class="feedback" id="fb20"></div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="question-card" id="qc21">
+    <div class="q-label">SORU 21</div>
+    <div class="q-text">Büyük savaşta Edmund'un asıl kahramanlığı ne olmuştur?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q21" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> En çok düşman öldürür</label>
+      <label class="option-label"><input type="radio" name="q21" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Cadı'nın asasını kırarak büyünün etkisini ortadan kaldırır</label>
+      <label class="option-label"><input type="radio" name="q21" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Cadı'yı kaçmaya zorlar</label>
+      <label class="option-label"><input type="radio" name="q21" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Aslan'ı kurtarır</label>
+    </div>
+    <div class="feedback" id="fb21"></div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="question-card" id="qc22">
+    <div class="q-label">SORU 22</div>
+    <div class="q-text">Dört çocuk Narnia'da taht sahibi olduklarında hangi ünvanları alır? Peter için doğru olan hangisidir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q22" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Adil Edmund</label>
+      <label class="option-label"><input type="radio" name="q22" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Nazik Susan</label>
+      <label class="option-label"><input type="radio" name="q22" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Muhteşem Peter</label>
+      <label class="option-label"><input type="radio" name="q22" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Cesur Lucy</label>
+    </div>
+    <div class="feedback" id="fb22"></div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="question-card" id="qc23">
+    <div class="q-label">SORU 23</div>
+    <div class="q-text">Bay Kunduz, Edmund'un Narnia'ya daha önce yalnız gittiğini ve Cadı ile buluştuğunu nasıl anlar?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q23" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Edmund'un gözlerinde gördüğü Cadı'nın yemiğini yemiş biri ifadesinden</label>
+      <label class="option-label"><input type="radio" name="q23" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Edmund'un yanında Türk lokumu bulunuyordu</label>
+      <label class="option-label"><input type="radio" name="q23" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Lucy ona söyledi</label>
+      <label class="option-label"><input type="radio" name="q23" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Bir ardıçkuşu haber verdi</label>
+    </div>
+    <div class="feedback" id="fb23"></div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="question-card" id="qc24">
+    <div class="q-label">SORU 24</div>
+    <div class="q-text">Narnia'ya girişte dolabın içinde ne kokusu vardır?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q24" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Lavanta</label>
+      <label class="option-label"><input type="radio" name="q24" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Gül</label>
+      <label class="option-label"><input type="radio" name="q24" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Naftalin</label>
+      <label class="option-label"><input type="radio" name="q24" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Çam</label>
+    </div>
+    <div class="feedback" id="fb24"></div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="question-card" id="qc25">
+    <div class="q-label">SORU 25</div>
+    <div class="q-text">Bay Tumnus tutuklandıktan sonra mağarasında bırakılan notta kim imza atmıştır?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q25" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Jadis</label>
+      <label class="option-label"><input type="radio" name="q25" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Maugrim, Gizli Polis Şefi</label>
+      <label class="option-label"><input type="radio" name="q25" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Beyaz Cadı bizzat</label>
+      <label class="option-label"><input type="radio" name="q25" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Cüce</label>
+    </div>
+    <div class="feedback" id="fb25"></div>
+  </div>
+
+  <!-- Q26 -->
+  <div class="question-card" id="qc26">
+    <div class="q-label">SORU 26</div>
+    <div class="q-text">Dört çocuk sonunda neden tekrar Narnia'dan kendi dünyalarına dönerler?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q26" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Aslan onları zorla gönderir</label>
+      <label class="option-label"><input type="radio" name="q26" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Kral ve Kraliçe olarak yaşarken Beyaz Geyik avında dolabın bulunduğu yere gelip içinden geçerler</label>
+      <label class="option-label"><input type="radio" name="q26" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Kendi istekleriyle eve dönmeye karar verirler</label>
+      <label class="option-label"><input type="radio" name="q26" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Narnia yok olmaya başlar</label>
+    </div>
+    <div class="feedback" id="fb26"></div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="question-card" id="qc27">
+    <div class="q-label">SORU 27</div>
+    <div class="q-text">Aslan, Peter'in savaştaki cesaretini ödüllendirmek için ne yapar?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q27" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Ona altın bir taç giydirdi</label>
+      <label class="option-label"><input type="radio" name="q27" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Onu "Sör Peter Kurtöldüren" olarak şövalye yapar</label>
+      <label class="option-label"><input type="radio" name="q27" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Ona Narnia'nın anahtarını verir</label>
+      <label class="option-label"><input type="radio" name="q27" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Onu iki aslanın bakımına bırakır</label>
+    </div>
+    <div class="feedback" id="fb27"></div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="question-card" id="qc28">
+    <div class="q-label">SORU 28</div>
+    <div class="q-text">Narnia'daki hangi kehanetin gerçekleşmesiyle Beyaz Cadı'nın hükümdarlığı bitecektir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q28" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Aslan'ın ölmesi</label>
+      <label class="option-label"><input type="radio" name="q28" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> İki Âdemoğlu ve iki Havvakızı Cair Paravel'deki dört tahta oturduğunda</label>
+      <label class="option-label"><input type="radio" name="q28" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Bir insan asasını kırdığında</label>
+      <label class="option-label"><input type="radio" name="q28" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Noel Baba geldiğinde</label>
+    </div>
+    <div class="feedback" id="fb28"></div>
+  </div>
+
+  <!-- Q29 -->
+  <div class="question-card" id="qc29">
+    <div class="q-label">SORU 29</div>
+    <div class="q-text">Edmund taş aslanın üzerine ne çiziktirmiştir?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q29" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Kendi adı</label>
+      <label class="option-label"><input type="radio" name="q29" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Bıyık ve gözlük</label>
+      <label class="option-label"><input type="radio" name="q29" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Bir ok</label>
+      <label class="option-label"><input type="radio" name="q29" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Bir taç</label>
+    </div>
+    <div class="feedback" id="fb29"></div>
+  </div>
+
+  <!-- Q30 -->
+  <div class="question-card" id="qc30">
+    <div class="q-label">SORU 30</div>
+    <div class="q-text">Çocuklar kendi dünyalarına döndüklerinde ne kadar zaman geçmiş gibi görünür?</div>
+    <div class="options">
+      <label class="option-label"><input type="radio" name="q30" value="A"><span class="option-dot"></span><span class="option-letter">A)</span> Birkaç ay</label>
+      <label class="option-label"><input type="radio" name="q30" value="B"><span class="option-dot"></span><span class="option-letter">B)</span> Bir hafta</label>
+      <label class="option-label"><input type="radio" name="q30" value="C"><span class="option-dot"></span><span class="option-letter">C)</span> Aynı gün, neredeyse aynı dakika; Narnia'daki uzun yıllar kendi dünyalarında zaman almaz</label>
+      <label class="option-label"><input type="radio" name="q30" value="D"><span class="option-dot"></span><span class="option-letter">D)</span> Bir yıl</label>
+    </div>
+    <div class="feedback" id="fb30"></div>
+  </div>
+
+  <!-- ======= BÖLÜM 2: BOŞLUK DOLDURMA ======= -->
+  <div class="section-header">
+    <span class="section-badge">BÖLÜM 2</span>
+    <span class="section-title">Boşluk Doldurma</span>
+    <span class="section-info">10 soru &middot; 2 puan</span>
+  </div>
+  <p style="font-size:0.9rem;color:rgba(184,212,232,0.55);margin-bottom:1.2rem;font-style:italic;">Cümlelerdeki boşluğu doğru sözcük ya da ifadeyle doldurun.</p>
+
+  <!-- Q31 -->
+  <div class="question-card" id="qc31">
+    <div class="q-label">SORU 31</div>
+    <div class="q-text">Lucy, Narnia'ya ilk girdiğinde karşısında yalnız başına duran ve etrafını aydınlatan <strong>_____________</strong> ile karşılaşır.</div>
+    <input class="blank-input" type="text" id="q31" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb31"></div>
+  </div>
+
+  <!-- Q32 -->
+  <div class="question-card" id="qc32">
+    <div class="q-label">SORU 32</div>
+    <div class="q-text">Bay Tumnus, Lucy'yi flütüyle uyutarak <strong>_____________</strong>'ye teslim etmesi gerekiyordu.</div>
+    <input class="blank-input" type="text" id="q32" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb32"></div>
+  </div>
+
+  <!-- Q33 -->
+  <div class="question-card" id="qc33">
+    <div class="q-label">SORU 33</div>
+    <div class="q-text">Çocuklar ve kunduzlar yolculuklarında gece tehlikeden kaçmak için bir <strong>_____________</strong> içinde gizlenip dinlendiler.</div>
+    <input class="blank-input" type="text" id="q33" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb33"></div>
+  </div>
+
+  <!-- Q34 -->
+  <div class="question-card" id="qc34">
+    <div class="q-label">SORU 34</div>
+    <div class="q-text">Aslan'ın adı ilk kez duyulduğunda Edmund esrarengiz bir <strong>_____________</strong> hissetti.</div>
+    <input class="blank-input" type="text" id="q34" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb34"></div>
+  </div>
+
+  <!-- Q35 -->
+  <div class="question-card" id="qc35">
+    <div class="q-label">SORU 35</div>
+    <div class="q-text">Aslan ile çocukların buluşacağı kutsal yer <strong>_____________</strong>'dir.</div>
+    <input class="blank-input" type="text" id="q35" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb35"></div>
+  </div>
+
+  <!-- Q36 -->
+  <div class="question-card" id="qc36">
+    <div class="q-label">SORU 36</div>
+    <div class="q-text">Cadı'nın kalesindeki taş heykelleri canlandırmak için Aslan onların üzerine <strong>_____________</strong>.</div>
+    <input class="blank-input" type="text" id="q36" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb36"></div>
+  </div>
+
+  <!-- Q37 -->
+  <div class="question-card" id="qc37">
+    <div class="q-label">SORU 37</div>
+    <div class="q-text">Narnia'nın Beyaz Cadı gerçekte insan değil; bir tarafı <strong>_____________</strong>, diğer tarafı devlerden gelir.</div>
+    <input class="blank-input" type="text" id="q37" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb37"></div>
+  </div>
+
+  <!-- Q38 -->
+  <div class="question-card" id="qc38">
+    <div class="q-label">SORU 38</div>
+    <div class="q-text">Susan ve Lucy, Aslan'ın ipleri çözülmesine küçük <strong>_____________</strong>'lerin yardım ettiğini görürler.</div>
+    <input class="blank-input" type="text" id="q38" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb38"></div>
+  </div>
+
+  <!-- Q39 -->
+  <div class="question-card" id="qc39">
+    <div class="q-label">SORU 39</div>
+    <div class="q-text">Noel Baba çocuklara hediyelerini getirdiğinde Beyaz Cadı'nın büyüsünün zayıfladığının işareti olarak <strong>_____________</strong> erimeye başlar.</div>
+    <input class="blank-input" type="text" id="q39" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb39"></div>
+  </div>
+
+  <!-- Q40 -->
+  <div class="question-card" id="qc40">
+    <div class="q-label">SORU 40</div>
+    <div class="q-text">Profesöre göre, bu evin başka bir dünyaya açılan kapısı varsa o dünyanın <strong>_____________</strong> kendi dünyamızdakinden farklıdır.</div>
+    <input class="blank-input" type="text" id="q40" placeholder="Cevabınızı yazın…">
+    <div class="feedback" id="fb40"></div>
+  </div>
+
+  <!-- ======= BÖLÜM 3: DOĞRU / YANLIŞ ======= -->
+  <div class="section-header">
+    <span class="section-badge">BÖLÜM 3</span>
+    <span class="section-title">Doğru / Yanlış</span>
+    <span class="section-info">10 soru &middot; 2 puan</span>
+  </div>
+
+  <!-- Q41 -->
+  <div class="question-card" id="qc41">
+    <div class="q-label">SORU 41</div>
+    <div class="q-text">Lucy, Narnia'yı ilk ziyaret ettiğinde saatler geçmiş olmasına rağmen gerçek dünyada hiç zaman geçmemiştir.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf41D"><input type="radio" name="q41" value="D" onchange="markTF('tf41D','tf41Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf41Y"><input type="radio" name="q41" value="Y" onchange="markTF('tf41Y','tf41D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb41"></div>
+  </div>
+
+  <!-- Q42 -->
+  <div class="question-card" id="qc42">
+    <div class="q-label">SORU 42</div>
+    <div class="q-text">Edmund, Beyaz Cadı'nın kızağında ona yalan söyleyerek kardeşlerinin varlığını gizlemiştir.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf42D"><input type="radio" name="q42" value="D" onchange="markTF('tf42D','tf42Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf42Y"><input type="radio" name="q42" value="Y" onchange="markTF('tf42Y','tf42D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb42"></div>
+  </div>
+
+  <!-- Q43 -->
+  <div class="question-card" id="qc43">
+    <div class="q-label">SORU 43</div>
+    <div class="q-text">Bay Kunduz, kunduzların yaptığı bent ve küçük ev nehrin üzerindedir.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf43D"><input type="radio" name="q43" value="D" onchange="markTF('tf43D','tf43Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf43Y"><input type="radio" name="q43" value="Y" onchange="markTF('tf43Y','tf43D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb43"></div>
+  </div>
+
+  <!-- Q44 -->
+  <div class="question-card" id="qc44">
+    <div class="q-label">SORU 44</div>
+    <div class="q-text">Cadı'nın Güçlü Büyüsü'ne göre her hain doğrudan öldürülmelidir; yerine başkasının kurban olması geçersizdir.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf44D"><input type="radio" name="q44" value="D" onchange="markTF('tf44D','tf44Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf44Y"><input type="radio" name="q44" value="Y" onchange="markTF('tf44Y','tf44D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb44"></div>
+  </div>
+
+  <!-- Q45 -->
+  <div class="question-card" id="qc45">
+    <div class="q-label">SORU 45</div>
+    <div class="q-text">Aslan, savaşta Beyaz Cadı ile bizzat savaşarak onu öldürür.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf45D"><input type="radio" name="q45" value="D" onchange="markTF('tf45D','tf45Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf45Y"><input type="radio" name="q45" value="Y" onchange="markTF('tf45Y','tf45D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb45"></div>
+  </div>
+
+  <!-- Q46 -->
+  <div class="question-card" id="qc46">
+    <div class="q-label">SORU 46</div>
+    <div class="q-text">Dört çocuğun anneleri onları profesörün evine göndermiştir; çünkü savaş nedeniyle Londra'dan uzaklaşmaları gerekmektedir.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf46D"><input type="radio" name="q46" value="D" onchange="markTF('tf46D','tf46Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf46Y"><input type="radio" name="q46" value="Y" onchange="markTF('tf46Y','tf46D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb46"></div>
+  </div>
+
+  <!-- Q47 -->
+  <div class="question-card" id="qc47">
+    <div class="q-label">SORU 47</div>
+    <div class="q-text">Bay Tumnus'un mağarasında Lucy'ye flüt çalıp uyutmaya çalışmasına karşın Lucy hiç uyumamış ve kaçmayı başarmıştır.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf47D"><input type="radio" name="q47" value="D" onchange="markTF('tf47D','tf47Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf47Y"><input type="radio" name="q47" value="Y" onchange="markTF('tf47Y','tf47D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb47"></div>
+  </div>
+
+  <!-- Q48 -->
+  <div class="question-card" id="qc48">
+    <div class="q-label">SORU 48</div>
+    <div class="q-text">Aslan bir kez daha Narnia'ya gelmeyeceğini söyler; bu onun tek ve son ziyaretidir.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf48D"><input type="radio" name="q48" value="D" onchange="markTF('tf48D','tf48Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf48Y"><input type="radio" name="q48" value="Y" onchange="markTF('tf48Y','tf48D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb48"></div>
+  </div>
+
+  <!-- Q49 -->
+  <div class="question-card" id="qc49">
+    <div class="q-label">SORU 49</div>
+    <div class="q-text">Beyaz Cadı, Bay Tumnus'u tutuklatırken onun İnsanlarla arkadaşlık etmesini suç saymaktadır.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf49D"><input type="radio" name="q49" value="D" onchange="markTF('tf49D','tf49Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf49Y"><input type="radio" name="q49" value="Y" onchange="markTF('tf49Y','tf49D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb49"></div>
+  </div>
+
+  <!-- Q50 -->
+  <div class="question-card" id="qc50">
+    <div class="q-label">SORU 50</div>
+    <div class="q-text">Narnia'da bir kez kral ya da kraliçe olan kişi, gerçek dünyada da her zaman kral ya da kraliçe sayılır.</div>
+    <div class="tf-options">
+      <label class="tf-label" id="tf50D"><input type="radio" name="q50" value="D" onchange="markTF('tf50D','tf50Y')"> ✔ Doğru</label>
+      <label class="tf-label" id="tf50Y"><input type="radio" name="q50" value="Y" onchange="markTF('tf50Y','tf50D')"> ✘ Yanlış</label>
+    </div>
+    <div class="feedback" id="fb50"></div>
+  </div>
+
+  <!-- Submit -->
+  <div class="submit-area">
+    <button type="button" class="btn-submit" onclick="submitExam()">Sınavı Teslim Et</button>
+    <br>
+    <button type="button" class="btn-reset" onclick="resetExam()">Sıfırla</button>
+    <p class="cevap-anahtari-note">Her doğru cevap 2 puan · Toplam 100 puan</p>
+  </div>
+
+  </form>
+</div>
+
+<script>
+/* -------- CEVAP ANAHTARI -------- */
+const ANSWERS = {
+  // Çoktan seçmeli
+  q1:'B', q2:'D', q3:'C', q4:'B', q5:'B',
+  q6:'B', q7:'B', q8:'B', q9:'C', q10:'B',
+  q11:'B', q12:'C', q13:'C', q14:'B', q15:'B',
+  q16:'C', q17:'B', q18:'B', q19:'B', q20:'B',
+  q21:'B', q22:'C', q23:'A', q24:'C', q25:'B',
+  q26:'B', q27:'B', q28:'B', q29:'B', q30:'C',
+
+  // Boşluk doldurma (küçük harf, trim)
+  q31: ['lamba direği', 'lambalı direk', 'lamba'],
+  q32: ['beyaz cadı', 'cadı'],
+  q33: ['kovuk', 'mağara', 'gizli kovuk'],
+  q34: ['korku', 'esrarengiz korku', 'gizemli korku'],
+  q35: ['taş masa', 'taş masanın bulunduğu yer'],
+  q36: ['solurdu', 'soluyarak', 'üflerdi', 'üfledi', 'soluk üfledi'],
+  q37: ['cin', 'cinlerden'],
+  q38: ['fare', 'tarla faresi'],
+  q39: ['kar', 'karlar'],
+  q40: ['zaman', 'zamanı'],
+
+  // Doğru / Yanlış (D = Doğru, Y = Yanlış)
+  q41:'D', q42:'Y', q43:'D', q44:'Y', q45:'D',
+  q46:'D', q47:'Y', q48:'Y', q49:'D', q50:'Y'
+};
+
+/* -------- AÇIKLAMA METİNLERİ -------- */
+const EXPLAIN = {
+  q1:'Çocuklar savaş nedeniyle Londra\'dan kırsal alanda yaşayan yaşlı bir profesörün evine gönderilmiştir.',
+  q2:'Narnia\'yı ilk keşfeden ve gizli ülkeyi ziyaret eden çocuk Lucy\'dir.',
+  q3:'Lucy, Narnia\'da ormanda ilk kez Bay Tumnus adlı bir Faun\'la karşılaşır.',
+  q4:'Bay Tumnus, Beyaz Cadı\'nın emriyle insanları yakalayıp ona teslim etmekle görevlidir.',
+  q5:'Beyaz Cadı, Narnia\'ya "Sürekli kış ama asla Noel yok" büyüsü yapmıştır.',
+  q6:'Edmund, Beyaz Cadı\'nın büyülü Türk lokumunu ister ve daha fazlasını istemek için bağımlı hale gelir.',
+  q7:'Bay Kunduz, çocuklara güvenin kanıtı olarak Bay Tumnus\'un Lucy\'ye verdiği mendili gösterir.',
+  q8:'Bay Kunduz\'a göre Aslan, Denizlerin Ötesindeki Büyük İmparator\'un Oğlu ve Ormanların Kralı\'dır.',
+  q9:'Edmund, Peter ve Susan\'a Narnia\'yı "yalnızca eğlenmek için oynadıklarını" söyleyerek Lucy\'yi yalanlamıştır.',
+  q10:'Profesör, "Yalan söylüyor, deli ya da doğru söylüyor" diyerek en akılcı seçeneğin gerçeği kabul etmek olduğunu vurgular.',
+  q11:'Bayan Macready\'nin ziyaretçilerinden kaçmak zorunda kalan çocuklar dolaba saklanmış ve hep birlikte Narnia\'ya geçmiştir.',
+  q12:'Susan\'a yay, sadak ve fildişi boru hediye edilmiştir.',
+  q13:'Lucy\'ye güneşin dağlarında büyüyen ateş çiçeklerinden yapılmış şifa iksiri ve bir kama verilmiştir.',
+  q14:'Edmund, Bay Kunduz\'un Aslan ve Taş Masa\'dan söz ettiği sırada sessizce evden ayrılmıştır.',
+  q15:'Karların erimesi ve Noel Baba\'nın gelişi, Cadı\'nın büyüsünün zayıfladığının açık işaretidir.',
+  q16:'Aslan, Cadı\'yla uzun süre gizli bir görüşme yapar; aslında kurban olmayı kabul ederek Edmund\'un serbest bırakılmasını sağlar.',
+  q17:'Susan ve Lucy, gece uykuları gelmediğinde Aslan\'ı izlemiş ve Taş Masa\'ya kadar giderek her şeyi bizzat görmüştür.',
+  q18:'Zamanın başlangıcı öncesinden gelen daha derin büyüye göre, suçsuz biri gönüllü kurban olursa ölüm tersine döner ve masa kırılır.',
+  q19:'Aslan, taş heykellerin üzerine üfleyerek (soluyarak) onları canlandırır.',
+  q20:'Peter, Susan\'a ağaçta saldıran kurdu kılıcıyla öldürerek kız kardeşini kurtarmıştır.',
+  q21:'Edmund, büyülü asayı doğrudan Cadı\'ya saldırmak yerine asasına indirerek kırmış; böylece taşa çevirme büyüsünü etkisiz kılmıştır.',
+  q22:'Peter, Aslan tarafından "Muhteşem Kral Peter" ünvanı ile onurlandırılmıştır.',
+  q23:'Bay Kunduz, Narnia\'da uzun yıllar yaşamış biri olarak Cadı\'nın yemeğini yiyen birisinin gözlerindeki ifadeyi tanımıştır.',
+  q24:'Dolabın içinde naftalin kokusu vardır; paltolar güvelerden korumak için naftalin topakları ile depolanmıştır.',
+  q25:'Notun altında "Gizli Polis Şefi MAUGRIM" imzası bulunmaktadır.',
+  q26:'Yıllar sonra kral ve kraliçe olarak Beyaz Geyik avında ormana girerler ve lamba direğini tanıyarak dolabın içine geçerler.',
+  q27:'Aslan, Peter\'i "Sör Peter Kurtöldüren" adıyla kılıcının düz tarafıyla şövalye ilan eder.',
+  q28:'Eski kehanetle, iki Âdemoğlu ve iki Havvakızı Cair Paravel\'deki dört tahta oturursa Cadı\'nın hükümdarlığı sona erecektir.',
+  q29:'Edmund, kurşunkalemiyle taş aslanın üst dudağına bıyık ve gözlerine gözlük çiziktirmiştir.',
+  q30:'Profesör\'ün de belirttiği gibi, farklı dünyanın kendi zamanı olduğundan Narnia\'da geçen yıllar gerçek dünyada hiç zaman almaz.',
+
+  q31:'Lucy, ormanda önündeki ışığın bir lamba direği olduğunu fark eder; bu, Narnia\'nın simgesi haline gelmiştir.',
+  q32:'Bay Tumnus, Beyaz Cadı\'nın emriyle insanları yakalayıp ona teslim etmekle yükümlüdür.',
+  q33:'Kunduzlar ve çocuklar, tehlikeden kurtulmak için küçük, gizli bir kovukta saklanır.',
+  q34:'Aslan\'ın adı anıldığında her çocuk farklı bir his duyar; Edmund esrarengiz (gizemli) bir korku hisseder.',
+  q35:'Aslan, çocuklarla Taş Masa\'da buluşmayı planlamaktadır.',
+  q36:'Aslan, taş heykellerin üzerine soluyarak onlara hayat verir.',
+  q37:'Bay Kunduz\'a göre Beyaz Cadı\'nın bir tarafı cinlerden (Lilith\'ten), diğer tarafı devlerden gelmektedir.',
+  q38:'Susan ve Lucy, Aslan\'ın iplerini küçük tarla fareleri\'nin kemirdiğini ve böylece çözüldüğünü görürler.',
+  q39:'Noel Baba\'nın gelişiyle birlikte karlar erimeye, bahar belirtileri ortaya çıkmaya başlar.',
+  q40:'Profesör, başka bir dünyanın kendi zamanının olduğunu; orada geçen sürenin bizim zamanımızla uyuşmayabileceğini ifade eder.',
+
+  q41:'Profesör de bunu doğrular: Narnia\'nın zamanı farklıdır; Lucy saatlerce orada kalmasına rağmen gerçek dünyada zaman geçmemiştir.',
+  q42:'Edmund, Beyaz Cadı\'ya kardeşlerini tam olarak anlatmıştır; onlardan bahsederken hiçbir şeyi gizlememiştir.',
+  q43:'Bay Kunduz\'un evi bendin ortasındadır; bendi de kendisi yapmıştır.',
+  q44:'Güçlü Büyü, her hainin Cadı\'ya ait olduğunu ve Cadı\'nın onun kanı için hak sahibi olduğunu söyler. Ancak suçsuz biri gönüllü kurban olursa bu büyü kırılabilir; yani yerine geçme geçerlidir.',
+  q45:'Kitabın finalinde Aslan, Beyaz Cadı\'nın üzerine atılarak onu öldürür.',
+  q46:'Çocuklar, savaş sırasında hava saldırıları nedeniyle Londra\'dan uzaklaştırılarak profesörün evine gönderilmiştir.',
+  q47:'Bay Tumnus pişman olmuş ve Lucy\'yi uyutmak yerine serbest bırakmıştır. Lucy kendi isteğiyle eve dönmüştür.',
+  q48:'Bay Kunduz\'un belirttiği gibi Aslan bir gün gelip bir gün gider; bir yere bağlı kalmayı sevmez ve başka ülkeleri de vardır.',
+  q49:'Tutuklama notunda, Tumnus\'un "Majesteleri\'nin düşmanlarına yataklık, İnsanlar\'la arkadaşlık" ettiği yazılıdır.',
+  q50:'Aslan, "Narnia\'da bir kez kral ya da kraliçe oldunuz mu her zaman kral ya da kraliçesinizdir" der, fakat bu Narnia için geçerlidir; gerçek dünyada onlar hâlâ çocuktur.'
+};
+
+/* -------- TF Helper -------- */
+function markTF(selectedId, otherId) {
+  const sel = document.getElementById(selectedId);
+  const oth = document.getElementById(otherId);
+  sel.classList.add(selectedId.includes('D') ? 'selected-true' : 'selected-false');
+  oth.classList.remove('selected-true','selected-false');
+  updateProgress();
+}
+
+/* -------- Progress -------- */
+function updateProgress() {
+  let filled = 0;
+  // MC
+  for(let i=1;i<=30;i++){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel) filled++;
+  }
+  // Fill
+  for(let i=31;i<=40;i++){
+    const inp = document.getElementById(`q${i}`);
+    if(inp && inp.value.trim()) filled++;
+  }
+  // TF
+  for(let i=41;i<=50;i++){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(sel) filled++;
+  }
+  document.getElementById('prog-count').textContent = filled;
+  document.getElementById('prog-fill').style.width = (filled/50*100)+'%';
+}
+
+document.querySelectorAll('input[type="radio"]').forEach(r=>{
+  r.addEventListener('change', updateProgress);
+});
+document.querySelectorAll('.blank-input').forEach(b=>{
+  b.addEventListener('input', updateProgress);
+});
+
+/* -------- Submit -------- */
+function submitExam() {
+  let score = 0;
+
+  // MC (q1–q30)
+  for(let i=1; i<=30; i++){
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb = document.getElementById(`fb${i}`);
+    const card = document.getElementById(`qc${i}`);
+    fb.style.display = 'block';
+    if(sel && sel.value === ANSWERS[`q${i}`]){
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = '✔ Doğru! ' + EXPLAIN[`q${i}`];
+      card.className = 'question-card answered-correct';
+    } else {
+      fb.className = 'feedback wrong';
+      const corr = sel ? `Seçtiğiniz: ${sel.value} – ` : 'Boş bırakıldı – ';
+      fb.textContent = '✘ Yanlış. ' + corr + 'Doğru cevap: ' + ANSWERS[`q${i}`] + '. ' + EXPLAIN[`q${i}`];
+      card.className = 'question-card answered-wrong';
+    }
+  }
+
+  // Fill (q31–q40)
+  for(let i=31; i<=40; i++){
+    const inp = document.getElementById(`q${i}`);
+    const fb  = document.getElementById(`fb${i}`);
+    const card = document.getElementById(`qc${i}`);
+    fb.style.display = 'block';
+    const val = inp ? inp.value.trim().toLowerCase().replace(/[^a-zğüşıöça-z0-9 ]/gi,'') : '';
+    const correct = ANSWERS[`q${i}`];
+    const isCorrect = Array.isArray(correct)
+      ? correct.some(c => val.includes(c.toLowerCase()))
+      : val.includes(correct.toLowerCase());
+    if(isCorrect){
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = '✔ Doğru! ' + EXPLAIN[`q${i}`];
+      card.className = 'question-card answered-correct';
+    } else {
+      fb.className = 'feedback wrong';
+      fb.textContent = '✘ Yanlış. Doğru cevap: "' + (Array.isArray(correct)?correct[0]:correct) + '". ' + EXPLAIN[`q${i}`];
+      card.className = 'question-card answered-wrong';
+    }
+  }
+
+  // TF (q41–q50)
+  for(let i=41; i<=50; i++){
+    const sel  = document.querySelector(`input[name="q${i}"]:checked`);
+    const fb   = document.getElementById(`fb${i}`);
+    const card = document.getElementById(`qc${i}`);
+    fb.style.display = 'block';
+    if(sel && sel.value === ANSWERS[`q${i}`]){
+      score++;
+      fb.className = 'feedback correct';
+      fb.textContent = '✔ Doğru! ' + EXPLAIN[`q${i}`];
+      card.className = 'question-card answered-correct';
+    } else {
+      fb.className = 'feedback wrong';
+      const corrLabel = ANSWERS[`q${i}`]==='D'?'Doğru':'Yanlış';
+      fb.textContent = '✘ Yanlış. Doğru cevap: ' + corrLabel + '. ' + EXPLAIN[`q${i}`];
+      card.className = 'question-card answered-wrong';
+    }
+  }
+
+  const total = score * 2;
+  const banner = document.getElementById('score-banner');
+  banner.style.display = 'block';
+  document.getElementById('score-num').textContent = total + ' / 100';
+
+  let msg = '';
+  if(total >= 90)      msg = '🌟 Mükemmel! Narnia\'yı en ince ayrıntısına kadar öğrenmişsin!';
+  else if(total >= 75) msg = '⭐ Çok iyi! Kitabı güzel anlamışsın, tebrikler!';
+  else if(total >= 60) msg = '📖 İyi! Birkaç bölümü tekrar okursan daha da iyileşirsin.';
+  else if(total >= 40) msg = '🔍 Kitabı biraz daha dikkatli okuman gerekiyor.';
+  else                 msg = '📚 Endişelenme! Kitabı baştan okuyup tekrar dene.';
+
+  document.getElementById('score-msg').textContent = `${score} / 50 doğru. ${msg}`;
+  banner.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* -------- Reset -------- */
+function resetExam() {
+  if(!confirm('Sınavı sıfırlamak istediğinizden emin misiniz?')) return;
+  document.getElementById('exam-form').reset();
+  for(let i=1;i<=50;i++){
+    const fb = document.getElementById(`fb${i}`);
+    if(fb){ fb.style.display='none'; fb.className='feedback'; fb.textContent=''; }
+    const card = document.getElementById(`qc${i}`);
+    if(card) card.className = 'question-card';
+  }
+  document.querySelectorAll('.tf-label').forEach(l=>l.classList.remove('selected-true','selected-false'));
+  document.getElementById('score-banner').style.display='none';
+  document.getElementById('prog-count').textContent='0';
+  document.getElementById('prog-fill').style.width='0%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* -------- Snow -------- */
+(function(){
+  const container = document.getElementById('snow');
+  const flakes = ['❄','❅','❆','*','·','•'];
+  for(let i=0;i<30;i++){
+    const s = document.createElement('span');
+    s.className = 'snowflake';
+    s.textContent = flakes[Math.floor(Math.random()*flakes.length)];
+    s.style.left = Math.random()*100+'vw';
+    s.style.fontSize = (0.6+Math.random()*1)+'rem';
+    s.style.animationDuration = (6+Math.random()*12)+'s';
+    s.style.animationDelay = (-Math.random()*15)+'s';
+    s.style.opacity = 0.2+Math.random()*0.5;
+    container.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
